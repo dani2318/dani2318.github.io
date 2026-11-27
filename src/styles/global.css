@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  background: #010409;
+}
+
+.app {
+  min-height: 100vh;
+  color: var(--tx);
+  font-family: var(--font-mono);
+  background: radial-gradient(ellipse at top, #0d1117 0%, #010409 65%);
+  line-height: 1.6;
+}
+
+.app a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Typography & Accents */
+.p {
+  color: var(--fg);
+}
+
+.glow {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--fg) 55%, transparent);
+}
+
+.cur {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--fg);
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 18px;
+  border: 1px solid var(--fg);
+  color: var(--bg) !important;
+  background: var(--fg);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.btn:hover {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--fg) 50%, transparent);
+  transform: translateY(-1px);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--fg) !important;
+}
+
+/* Sections */
+.sec {
+  padding: 52px 0;
+}
+
+.sec h2 {
+  font-size: clamp(15px, 2.4vw, 19px);
+  font-weight: 500;
+  margin: 0 0 20px;
+  color: var(--tx);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cur {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
