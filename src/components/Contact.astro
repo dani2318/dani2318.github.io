@@ -1,0 +1,41 @@
+---
+import { CONTACT_FORM, SOCIALS } from '../data/portfolio';
+import ContactForm from './ContactForm.astro';
+import Section from './Section.astro';
+import Window from './Window.astro';
+
+const showForm = Boolean(CONTACT_FORM.accessKey) || import.meta.env.DEV;
+---
+
+<Section id="contact" cmd="ping -c 4 social">
+  <Window title="links">
+    <ul class="inner links">
+      {
+        SOCIALS.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noreferrer">
+              <span class="p" aria-hidden="true">→</span>
+              <span class="s-name">{s.name}</span>
+              <span class="s-url">{s.url.replace('https://', '')}</span>
+            </a>
+            <button
+              type="button"
+              class="copy-btn js-only"
+              data-copy={s.handle}
+              aria-label={`copy ${s.name} handle ${s.handle}`}
+              title={`Copy ${s.handle}`}
+            >
+              copy
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="sr-only" role="status" data-copy-status></p>
+  </Window>
+  {showForm && <ContactForm />}
+</Section>
+
+<script>
+  import '../scripts/copy';
+</script>

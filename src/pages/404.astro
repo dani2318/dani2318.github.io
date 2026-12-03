@@ -1,0 +1,18 @@
+---
+import Window from '../components/Window.astro';
+import { PROMPT, SITE, USER } from '../data/portfolio';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={`404 — ${USER}`} description={SITE.description} noindex>
+  <main class="notfound">
+    <Window title="zsh">
+      <div class="inner">
+        <h1>404</h1>
+        <p><span class="p">{PROMPT}</span> cd {'<page>'}</p>
+        <p class="err">zsh: no such file or directory</p>
+        <a class="btn" href="/">cd ~</a>
+      </div>
+    </Window>
+  </main>
+</Base>

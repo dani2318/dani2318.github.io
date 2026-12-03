@@ -1,0 +1,42 @@
+---
+import Footer from '../../components/Footer.astro';
+import Nav from '../../components/Nav.astro';
+import Window from '../../components/Window.astro';
+import { getPosts, isoDate } from '../../data/blog';
+import { BLOG, PROMPT, USER } from '../../data/portfolio';
+import Base from '../../layouts/Base.astro';
+
+const posts = await getPosts();
+---
+
+<Base title={`blog — ${USER}`} description={BLOG.description}>
+  <a class="skip" href="#main">skip to content</a>
+  <Nav />
+  <main id="main" class="page" tabindex="-1">
+    <h1 class="cmd"><span class="p">{PROMPT}</span> ls -lt ~/blog</h1>
+    <Window title="blog/">
+      {
+        posts.length ? (
+          <ul class="inner posts">
+            {posts.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}/`}>
+                  <time datetime={isoDate(post.data.pubDate)}>{isoDate(post.data.pubDate)}</time>
+                  <span class="post-title">
+                    {post.data.title}
+                    {post.data.draft && <span class="badge">draft</span>}
+                  </span>
+                  <span class="post-desc">{post.data.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="inner empty">total 0 — no posts yet.</p>
+        )
+      }
+    </Window>
+    <p class="feed"><a href="/rss.xml">rss feed ↗</a></p>
+  </main>
+  <Footer />
+</Base>

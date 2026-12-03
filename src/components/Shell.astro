@@ -1,0 +1,34 @@
+---
+import { PROMPT } from '../data/portfolio';
+import Window from './Window.astro';
+---
+
+<Window title="zsh — interactive" class="shell-win">
+  <span slot="right" class="hint js-only">press / to focus</span>
+  <div class="shell-body" data-shell tabindex="0" role="region" aria-label="Interactive shell">
+    <div class="shell-log" data-shell-log role="log">
+      <div class="line out js-only">Type 'help' for available commands, or scroll down to explore.</div>
+    </div>
+    <noscript>
+      <div class="line out">The shell needs JavaScript. All the content is on this page: scroll down.</div>
+    </noscript>
+    <form class="prompt-row js-only" data-shell-form>
+      <label for="cli-input" class="p">{PROMPT}</label>
+      <input
+        id="cli-input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        enterkeyhint="send"
+        aria-label="Terminal command input"
+        aria-keyshortcuts="/"
+      />
+    </form>
+  </div>
+</Window>
+
+<script>
+  import '../scripts/shell';
+</script>

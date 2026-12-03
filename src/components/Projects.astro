@@ -1,0 +1,29 @@
+---
+import { PROJECTS } from '../data/portfolio';
+import Section from './Section.astro';
+---
+
+<Section id="projects" cmd="ls -la ~/projects">
+  <div class:list={['grid', { single: PROJECTS.length === 1 }]}>
+    {
+      PROJECTS.map((p) => (
+        <a class="card" href={p.url} target="_blank" rel="noreferrer">
+          <div class="bar">
+            <span class="dots" aria-hidden="true"><i /><i /><i /></span>
+            <span class="bar-title" aria-hidden="true">{p.name}</span>
+            {p.status && <span class="badge">{p.status}</span>}
+          </div>
+          <div class="inner">
+            <h3>{p.name}</h3>
+            <p>{p.desc}</p>
+            <ul class="points">{p.points.map((point) => <li>{point}</li>)}</ul>
+            <div class="card-foot">
+              <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
+              <span class="go">github ↗<span class="sr-only"> (opens in a new tab)</span></span>
+            </div>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</Section>

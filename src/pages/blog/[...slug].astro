@@ -1,0 +1,44 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Footer from '../../components/Footer.astro';
+import Nav from '../../components/Nav.astro';
+import Window from '../../components/Window.astro';
+import { getPosts, isoDate } from '../../data/blog';
+import { PROMPT, USER } from '../../data/portfolio';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, draft } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={`${title} — ${USER}`} description={description} type="article" noindex={draft}>
+  <a class="skip" href="#main">skip to content</a>
+  <Nav />
+  <main id="main" class="page" tabindex="-1">
+    <p class="cmd"><span class="p">{PROMPT}</span> cat ~/blog/{post.id}.md</p>
+    <Window title={`${post.id}.md`}>
+      <article class="inner prose">
+        <h1>{title}</h1>
+        <p class="meta">
+          <time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time>
+          {updatedDate && <span>updated <time datetime={isoDate(updatedDate)}>{isoDate(updatedDate)}</time></span>}
+          {draft && <span>draft</span>}
+        </p>
+        {tags.length > 0 && <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+        <Content />
+      </article>
+    </Window>
+    <p class="feed"><a href="/blog/">cd ..</a></p>
+  </main>
+  <Footer />
+</Base>

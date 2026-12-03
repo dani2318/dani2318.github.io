@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className } = Astro.props;
+---
+
+<div class:list={['win', className]}>
+  <div class="bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="bar-title">{title}</span>
+    {Astro.slots.has('right') && <span class="bar-right"><slot name="right" /></span>}
+  </div>
+  <slot />
+</div>

@@ -1,0 +1,43 @@
+---
+import { CONTACT_FORM, USER } from '../data/portfolio';
+import Window from './Window.astro';
+
+const { endpoint, accessKey } = CONTACT_FORM;
+---
+
+<Window title="message.sh" class="form-win">
+  <form class="inner contact-form" action={endpoint} method="post" data-contact-form>
+    {
+      !accessKey && (
+        <p class="err">
+          Dev notice: set PUBLIC_WEB3FORMS_KEY to enable sending. This form is hidden in
+          production until then.
+        </p>
+      )
+    }
+    <input type="hidden" name="access_key" value={accessKey} />
+    <input type="hidden" name="subject" value={`New message from ${USER}.github.io`} />
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <label>
+      <span>name</span>
+      <input type="text" name="name" autocomplete="name" maxlength="100" required />
+    </label>
+    <label>
+      <span>email</span>
+      <input type="email" name="email" autocomplete="email" maxlength="200" required />
+    </label>
+    <label>
+      <span>message</span>
+      <textarea name="message" rows="5" maxlength="5000" required></textarea>
+    </label>
+    <div class="form-foot">
+      <button type="submit" class="btn" disabled={!accessKey}>./send</button>
+      <p role="status" data-form-status></p>
+    </div>
+    <p class="privacy">Your message is delivered by email through Web3Forms.</p>
+  </form>
+</Window>
+
+<script>
+  import '../scripts/contact';
+</script>

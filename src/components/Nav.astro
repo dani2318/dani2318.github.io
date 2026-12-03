@@ -1,0 +1,38 @@
+---
+import { NAV, THEMES, THEME_KEYS, USER } from '../data/portfolio';
+
+const onBlog = Astro.url.pathname.startsWith('/blog');
+const home = Astro.url.pathname === '/';
+---
+
+<header class="nav">
+  <a href={home ? '#top' : '/'} class="logo"><span class="p" aria-hidden="true">&gt;</span> {USER}</a>
+  <nav aria-label="Sections">
+    {
+      NAV.map(({ name, href, section }) => (
+        <a href={href} data-nav={section} aria-current={onBlog && name === 'blog' ? 'page' : undefined}>
+          ~/{name}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="theme-sw js-only" role="group" aria-label="Color theme">
+    {
+      THEME_KEYS.map((key) => (
+        <button
+          type="button"
+          data-set-theme={key}
+          aria-pressed="false"
+          aria-label={`${key} theme (${THEMES[key].label})`}
+          title={`Theme: ${THEMES[key].label}`}
+          style={`--swatch: ${THEMES[key].fg}`}
+        />
+      ))
+    }
+  </div>
+</header>
+
+<script>
+  import '../scripts/theme';
+  import '../scripts/nav';
+</script>

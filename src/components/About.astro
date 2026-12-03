@@ -1,0 +1,26 @@
+---
+import { ABOUT, TUX } from '../data/portfolio';
+import Section from './Section.astro';
+import Window from './Window.astro';
+---
+
+<Section id="about" cmd="neofetch --off">
+  <Window title="about.md">
+    <div class="inner about">
+      <pre class="art" aria-hidden="true">{TUX}</pre>
+      <dl>
+        {
+          ABOUT.map(([key, value]) => (
+            <>
+              <dt>{key}</dt>
+              <dd>
+                {key === 'status' && <span class="dot" aria-hidden="true" />}
+                {value}
+              </dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+  </Window>
+</Section>

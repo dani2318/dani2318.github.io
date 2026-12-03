@@ -1,0 +1,15 @@
+---
+import { PROMPT } from '../data/portfolio';
+
+interface Props {
+  id: string;
+  cmd: string;
+}
+
+const { id, cmd } = Astro.props;
+---
+
+<section id={id} class="sec" aria-labelledby={`${id}-title`} tabindex="-1">
+  <h2 id={`${id}-title`}><span class="p">{PROMPT}</span> {cmd}</h2>
+  <slot />
+</section>

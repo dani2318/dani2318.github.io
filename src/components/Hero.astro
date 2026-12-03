@@ -1,0 +1,29 @@
+---
+import { HERO, ROLES, USER } from '../data/portfolio';
+import Shell from './Shell.astro';
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div>
+      <p class="boot">{HERO.boot}</p>
+      <h1 id="hero-title">Hi, I&apos;m <span class="p glow">{USER}</span></h1>
+      <p class="typer">
+        <span class="sr-only">{ROLES.join(', ')}</span>
+        <span aria-hidden="true">
+          <span class="p">$</span> <span data-typer>{ROLES[0]}</span><span class="cur"></span>
+        </span>
+      </p>
+      <p class="lead">{HERO.lead}</p>
+      <div class="cta">
+        <a class="btn" href="#projects">./projects</a>
+        <a class="btn ghost" href="#contact">./contact</a>
+      </div>
+    </div>
+    <Shell />
+  </div>
+</section>
+
+<script>
+  import '../scripts/typer';
+</script>

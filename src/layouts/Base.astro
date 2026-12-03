@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { DEFAULT_THEME, THEMES, THEME_KEYS, THEME_STORAGE_KEY, USER } from '../data/portfolio';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const { title, description, noindex = false, type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+const themeCss = THEME_KEYS.map(
+  (key) => `:root[data-theme="${key}"]{--fg:${THEMES[key].fg}}`,
+).join('');
+---
+
+<!doctype html>
+<html lang="en" data-theme={DEFAULT_THEME}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${USER} — blog`} href="/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={USER} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style is:inline set:html={themeCss}></style>
+    <!-- Runs before first paint, so a saved theme never flashes. -->
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY, themes: THEME_KEYS }}>
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem(key);
+        if (themes.includes(saved)) document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
